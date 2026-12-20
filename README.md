@@ -2,13 +2,14 @@
 
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 
-针对 **Lsky Pro+** 与 **Keepbay** 的本地解锁脚本集合。脚本不依赖固定地址或版本号，程序更新后重新运行即可继续使用。
+针对 **Lsky Pro+**、**Keepbay** 与 **Novaix** 的本地解锁脚本集合。脚本不依赖固定地址或版本号，程序更新后重新运行即可继续使用。
 
 ## 目录
 
 - [项目](#项目)
 - [Lsky Pro+](#lsky-pro)
 - [Keepbay](#keepbay)
+- [Novaix](#novaix)
 - [目录结构](#目录结构)
 - [常见问题](#常见问题)
 - [免责声明](#免责声明)
@@ -20,6 +21,7 @@
 | --- | --- | --- | --- |
 | Lsky Pro+（兰空图床付费版） | `lsky_crack.php` | 2.5.2 及后续版本 | PHP 8.3+、SourceGuardian 扩展 |
 | Keepbay（Linux 版） | `keepbay_unlock.py` | 1.1.0 及后续版本 | Linux arm64 / amd64、Python 3.8+ |
+| Novaix（IDC 管理系统） | `novaix_unlock.py` | 0.6.2 及后续版本 | Linux amd64、Python 3.8+ |
 
 本项目仅提供解锁脚本，不包含任何官方程序文件；请从官方渠道获取对应版本的程序包。
 
@@ -108,6 +110,51 @@ python3 keepbay_unlock.py /path/to/keepbay/keepbay -o keepbay.nulled
 cp keepbay.nulled /path/to/keepbay/keepbay
 ```
 
+## Novaix
+
+### 环境要求
+
+- Linux amd64
+- Python 3.8 或更高版本（仅使用标准库）
+- 官方原版 `novaix` 二进制
+
+### 使用方法
+
+1. 将官方 Novaix 发布包解压至 `/path/to/novaix`。
+
+2. 生成解锁版二进制：
+
+   ```sh
+   git clone https://github.com/Specia1z/SkyNulled.git
+   cd SkyNulled
+   python3 novaix_unlock.py /path/to/novaix/novaix -o novaix.nulled
+   chmod +x novaix.nulled
+   ```
+
+   若符号信息被移除，可尝试纯特征模式：
+
+   ```sh
+   python3 novaix_unlock.py /path/to/novaix/novaix -o novaix.nulled --aob-only
+   ```
+
+3. 备份并替换原文件：
+
+   ```sh
+   cp /path/to/novaix/novaix /path/to/novaix/novaix.orig
+   cp novaix.nulled /path/to/novaix/novaix
+   ```
+
+4. 按官方方式启动服务，登录管理后台后在系统设置中查看授权状态。
+
+### 升级后
+
+程序内置更新会用官方原版覆盖 `novaix`。升级后重新运行脚本生成并替换即可：
+
+```sh
+python3 novaix_unlock.py /path/to/novaix/novaix -o novaix.nulled
+cp novaix.nulled /path/to/novaix/novaix
+```
+
 ## 目录结构
 
 ```text
@@ -115,7 +162,8 @@ SkyNulled/
 ├── README.md
 ├── LICENSE            # MITNC-1.0（MIT + NO CLAUDE License）
 ├── lsky_crack.php     # Lsky Pro+ 解锁脚本（PHP）
-└── keepbay_unlock.py  # Keepbay 解锁脚本（Python）
+├── keepbay_unlock.py  # Keepbay 解锁脚本（Python）
+└── novaix_unlock.py   # Novaix 解锁脚本（Python）
 ```
 
 ## 常见问题
@@ -137,6 +185,10 @@ SkyNulled/
 ### Keepbay 替换后无法启动
 
 确认已对输出文件执行 `chmod +x`，并保持程序目录中的 `lib` 等文件不变；如有问题可恢复备份的 `keepbay.orig`。
+
+### Novaix 提示无法定位目标
+
+确认输入的是官方原版二进制，且架构为 Linux amd64。若符号被改名，可尝试 `--aob-only`；若仍失败，说明该版本与当前支持的版本差异较大。
 
 ## 免责声明
 
